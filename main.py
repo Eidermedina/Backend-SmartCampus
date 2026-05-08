@@ -56,11 +56,6 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 UPLOAD_DIR = os.path.join(BASE_DIR, "uploads")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
-app.mount("/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
-
-# ──────────────────────────────────────────────
-#  CORS
-# ──────────────────────────────────────────────
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -68,6 +63,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.mount("/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
 
 # ──────────────────────────────────────────────
 #  Routers
@@ -96,4 +93,5 @@ app.include_router(router_admin)
 # ──────────────────────────────────────────────
 @app.get("/")
 async def root():
+    return {"message": "SmartCampus API running [OK]"}
     return {"message": "SmartCampus API running [OK]"}
